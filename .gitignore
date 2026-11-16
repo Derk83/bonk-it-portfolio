@@ -1,0 +1,29 @@
+# Private source material and generated evidence never enter Git.
+private-*
+private/
+raw/
+artifacts/
+*.env
+.env*
+*.pem
+*.key
+*.pfx
+*.p12
+*.vhd
+*.vhdx
+*.iso
+*.qcow2
+*.vma*
+*.log
+*.evtx
+*.zip
+*.tar*
+*unattend*.xml
+*credentials*
+*secrets*
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+# Screenshots require individual review before staging.
+screenshots/raw/

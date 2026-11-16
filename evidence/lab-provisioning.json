@@ -1,0 +1,80 @@
+{
+  "verified_at": "2026-11-15T23:41:47.638447-06:00",
+  "host": "pve01",
+  "bridge": {
+    "name": "vmbr50",
+    "host_addresses": [],
+    "physical_uplinks": [],
+    "persistent_snippet": true,
+    "runtime_enabled": true,
+    "reboot_test": "not performed"
+  },
+  "vms": [
+    {
+      "vmid": 300,
+      "name": "BL-DC1",
+      "status": "stopped",
+      "cores": 2,
+      "memory_mib": 4096,
+      "disk_gib": 80,
+      "network": "vmbr50 only",
+      "bios": "ovmf",
+      "tpm": "2.0",
+      "firmware_start_stop_test": "passed",
+      "windows_installed": false,
+      "onboot": false,
+      "storage": "Media10TB",
+      "guest_agent_enabled": false
+    },
+    {
+      "vmid": 301,
+      "name": "BL-CL1",
+      "status": "stopped",
+      "cores": 2,
+      "memory_mib": 4096,
+      "disk_gib": 80,
+      "network": "vmbr50 only",
+      "bios": "ovmf",
+      "tpm": "2.0",
+      "firmware_start_stop_test": "passed",
+      "windows_installed": false,
+      "onboot": false,
+      "storage": "Media10TB",
+      "guest_agent_enabled": false
+    }
+  ],
+  "existing_guest_configs_unchanged": 17,
+  "existing_host_network_and_routes_unchanged": true,
+  "windows_media": "pending official registration/download",
+  "AD_DNS_DHCP_domain_join": "not configured",
+  "final_verification": {
+    "verified_at": "2026-11-15T23:46:34.643443-06:00",
+    "all_new_vm_startups": [
+      {
+        "vmid": 300,
+        "startup_task_status": "OK"
+      },
+      {
+        "vmid": 301,
+        "startup_task_status": "OK"
+      }
+    ],
+    "vms_final_state": "both stopped",
+    "guest_agent": "disabled pending installation",
+    "driver_media": "flagged VirtIO installer detached from new lab VMs only",
+    "new_disks_storage": "Media10TB",
+    "existing_guest_configs_unchanged": 17,
+    "existing_main_network_config_unchanged": true,
+    "lab_bridge_host_addresses": [],
+    "lab_bridge_current_ports": [],
+    "reboot_test": "not performed",
+    "AD_DNS_DHCP": "not installed"
+  },
+  "limitations": [
+    "Windows not installed; Microsoft registration/media/license acceptance pending.",
+    "No screenshots of Windows or Active Directory exist yet.",
+    "No host reboot or lab recovery test performed.",
+    "No gateway or internet path configured; evaluate activation deadline before installing Windows.",
+    "This records automated provisioning, not exercises personally completed by Derek."
+  ]
+}

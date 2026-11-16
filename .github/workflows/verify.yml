@@ -1,0 +1,26 @@
+name: Portfolio verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  local-artifact-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out reviewed content
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify Python and PowerShell are available
+        run: |
+          python3 --version
+          pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+      - name: Run real local behavior tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check publication paths and local documentation links
+        run: python3 tools/verify_portfolio.py --tracked
