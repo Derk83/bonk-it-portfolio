@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="title description">
   <title id="title">Bonk Windows lab target architecture — design only</title>
-  <desc id="description">A four-node Proxmox baseline provides context. Two new stopped VM shells use the isolated vmbr50 bridge without a host IP, physical uplink, default gateway, or internet. Windows roles and addresses are pending. BL-DC1 is designed for Active Directory, DNS and DHCP at 10.77.50.10; BL-CL1 is designed for DHCP addresses 100 through 199. FS1, DC2 and controlled egress are future work, not provisioned. This drawing is not a screenshot or execution evidence.</desc>
+  <desc id="description">A four-node Proxmox baseline provides context. Two new stopped VM shells use the isolated vmbr50 bridge without a host IP or physical uplink. Windows roles and addresses are pending. BL-DC1 is designed for Active Directory, DNS and DHCP at 10.77.50.10; BL-CL1 is designed for DHCP addresses 100 through 199. On-demand gateway CT302 at 10.77.50.1 is verified and stopped outside maintenance. FS1 and DC2 are future work. This drawing is not a screenshot or Windows execution evidence.</desc>
   <defs>
     <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#102a43"/>
@@ -25,12 +25,12 @@
   <text x="36" y="83" font-size="19" style="fill:#dcecf4">Isolated Windows administration lab · target architecture</text>
   <rect x="897" y="29" width="266" height="40" rx="20" fill="#fff0cb"/>
   <text x="1030" y="55" text-anchor="middle" class="label" style="fill:#744c00;font-size:13px;letter-spacing:1px">DESIGN · NOT A SCREENSHOT</text>
-  <text x="36" y="113" class="small" style="fill:#c7dce7">VM shells provisioned; Windows, addresses, domain and services are NOT installed.</text>
+  <text x="36" y="113" class="small" style="fill:#c7dce7">Windows VMs prepared; Windows, domain and role configuration remain pending.</text>
 
   <rect x="32" y="157" width="1136" height="116" rx="14" fill="#ffffff" stroke="#d1dde7"/>
   <text x="54" y="184" class="label muted">VERIFIED PRE-LAB CONTEXT</text>
   <text x="54" y="216" class="body">4-node Proxmox cluster · quorum at inspection</text>
-  <text x="54" y="247" class="small muted">17 existing guests / 15 running — baseline excludes the 2 new lab VMs</text>
+  <text x="54" y="247" class="small muted">17 guests / 15 running — historical baseline before new lab resources</text>
   <g font-size="17" font-weight="650" text-anchor="middle">
     <rect x="668" y="190" width="104" height="49" rx="9" fill="#dff1ee" stroke="#81b9af"/>
     <text x="720" y="221">pve01</text>
@@ -49,7 +49,7 @@
 
   <rect x="176" y="355" width="848" height="68" rx="11" fill="#e5f3f1" stroke="#83b9b1"/>
   <text x="600" y="383" text-anchor="middle" font-size="22" font-weight="700">vmbr50 · isolated Layer-2 bridge</text>
-  <text x="600" y="407" text-anchor="middle" class="small">No host IP · no physical uplink · no default gateway · no internet</text>
+  <text x="600" y="407" text-anchor="middle" class="small">No host IP · no physical uplink · offline except controlled maintenance</text>
   <path d="M338 428 V460" stroke="#447b8c" stroke-width="3" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   <path d="M862 428 V460" stroke="#447b8c" stroke-width="3" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   <text x="361" y="447" class="small muted">1 NIC</text>
@@ -69,15 +69,15 @@
   <text x="638" y="597" class="small muted">DNS: 10.77.50.10 only · no router option</text>
   <text x="638" y="627" class="small muted">2 vCPU · 4 GiB RAM · 80 GiB SATA · stopped</text>
 
-  <text x="38" y="715" class="label muted">FUTURE — NOT PROVISIONED · SEPARATE APPROVAL REQUIRED</text>
+  <text x="38" y="715" class="label muted">FUTURE WINDOWS ROLES / VERIFIED ON-DEMAND GATEWAY</text>
   <rect x="32" y="734" width="350" height="86" rx="12" class="future"/>
   <text x="54" y="765" font-size="21" font-weight="700">BL-FS1</text>
   <text x="54" y="796" class="small muted">File shares / NTFS practice prerequisite</text>
   <rect x="405" y="734" width="350" height="86" rx="12" class="future"/>
   <text x="427" y="765" font-size="21" font-weight="700">BL-DC2</text>
   <text x="427" y="796" class="small muted">Second DC / replication learning</text>
-  <rect x="778" y="734" width="390" height="86" rx="12" class="future"/>
-  <text x="800" y="765" font-size="21" font-weight="700">Controlled egress gateway</text>
-  <text x="800" y="796" class="small muted">Routed/NAT design + containment tests first</text>
+  <rect x="778" y="734" width="390" height="86" rx="12" fill="#e5f3f1" stroke="#83b9b1"/>
+  <text x="800" y="765" font-size="21" font-weight="700">CT 302 · verified, stopped</text>
+  <text x="800" y="796" class="small muted">10.77.50.1 · routed maintenance only</text>
   <text x="38" y="852" font-size="15" class="muted">Console management only · New disks: Media10TB · No public RDP · No host-reboot test · Small lab, not production architecture</text>
 </svg>

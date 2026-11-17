@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-11-17T17:30:11.443636-06:00",
+  "vmid": 302,
+  "name": "bl-gw1",
+  "unprivileged": true,
+  "storage": "Media10TB",
+  "ram_mib": 1024,
+  "root_disk_gib": 8,
+  "onboot": false,
+  "lab_address": "10.77.50.1/24",
+  "interfaces": "routed WAN and lab NIC, not bridged",
+  "root_password": "locked",
+  "ssh_service": "disabled",
+  "gateway_firewall_syntax": "passed nft -c",
+  "gateway_services": "active",
+  "input_policy": "drop",
+  "forward_policy": "drop",
+  "ipv4_forwarding": true,
+  "ipv6_disabled": true,
+  "preexisting_guest_configs_unchanged": 19,
+  "preexisting_host_network_config_and_routes_unchanged": true,
+  "config_sha256": {
+    "nftables.conf": "721f5c3fda6547ed9df07406f0cc17336f1eb4df94e603ffc6cc9195f1bd96ed",
+    "60-bonklab.conf": "ffc0652d8ceef684ae6fa86d8f55312f89cbcd35cdaa640a0610ad1f6ef50700",
+    "bonklab-forwarding.service": "f915948f839ed24cc432eb2e561cbe343740e8b79363e3ca2e91e0b8cc780a93"
+  },
+  "initial_missing_firewall_table_test": "forwarding correctly stayed at 0; explicit firewall restart loaded new rules",
+  "packet_tests": "See gateway-packet-tests.json for real routed, containment, fail-closed and CT reboot tests.",
+  "failure_and_container_reboot_tests": "completed; see gateway-packet-tests.json",
+  "current_status": "stopped; on-demand only, onboot=0",
+  "limitations": [
+    "No Windows installed or activation transaction tested.",
+    "No host reboot performed.",
+    "Windows DHCP containment is not yet tested; a synthetic broadcast was used.",
+    "Rules deny direct private/reserved IPv4 destinations, not all publicly reachable proxies or published services.",
+    "Automated infrastructure work, not Derek-completed practice tickets."
+  ]
+}

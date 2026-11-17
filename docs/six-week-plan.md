@@ -25,6 +25,6 @@ Use a short read → hands-on practice → evidence/review → explain-back cycl
 
 ## Out of this schedule's automatic scope
 
-No implied authorization to build FS1, DC2, a routed gateway, new backup storage, additional clients, or public services. The two current VM shells do not make those prerequisites exist. If an expansion is not approved, produce the design/blocked note and continue permitted learning; do not substitute a DC file share, a household-LAN NIC, or a pretend restore.
+No implied authorization to build FS1, DC2, additional gateways, new backup storage, additional clients, or public services. The separately authorized [on-demand gateway CT 302](gateway-egress.md) is verified but stopped; no Windows activation or client maintenance configuration has been executed. The two current VM shells do not make other prerequisites exist. If an expansion is not approved, produce the design/blocked note and continue permitted learning; do not substitute a DC file share, a household-LAN NIC, or a pretend restore.
 
 Completion is evidence-based per ticket, not “week six reached.” Keep [the manifest](evidence/manifest.csv) and README truthful after Derek performs and verifies work.

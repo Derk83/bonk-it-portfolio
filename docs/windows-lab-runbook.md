@@ -28,7 +28,7 @@ Derek must review suitability, register, download official evaluation media, and
 1. Download on an authorized internet-connected administration workstation, not by connecting the DC to the household LAN. Do not commit ISOs, registration details, tokenized download URLs, or activation identifiers.
 2. Record the product/edition, build, download date, official source, and a SHA-256 hash privately. Compare with a vendor-published checksum **if provided**; a self-calculated hash alone does not establish authenticity.
 3. Mount only the approved media to the **new** VM through the authorized Proxmox workflow. A changed virtual-media setting is an infrastructure change and needs the owner's approval; this documentation task did not mount media.
-4. **STOP if activation/OOBE/updates cannot be supported.** The initial network intentionally has no internet. A later egress design must use a separate routed/NAT gateway and explicit firewall/containment tests while the DC/client keep their single isolated NIC. It is not provisioned by this runbook. Never temporarily bridge the DC/DHCP server to the household LAN.
+4. **STOP if activation/OOBE/updates cannot be supported.** The training network intentionally stays offline normally. [Dedicated on-demand gateway CT 302](gateway-egress.md) is now provisioned and has passed Linux routing, containment, firewall-failure, and container-reboot checks; it is currently stopped. Use its controlled maintenance-window procedure with the single lab NIC. Actual Windows activation/OOBE is not yet tested. Never temporarily bridge the DC/DHCP server to the household LAN.
 5. If Win11 setup requires account/network access, do not use OOBE bypass commands or production identities. Use only a supported flow with a user-managed dedicated lab account and separately approved connectivity; otherwise leave CL1 pending. Preserve the evaluation deadline in private notes and pause installation if it cannot be met.
 
 Do not treat the evaluation clock as a permanent license or try to reset it through snapshots/rearm workarounds.
@@ -47,7 +47,7 @@ Do not treat the evaluation clock as a permanent license or try to reset it thro
 Rename-Computer -NewName 'BL-DC1' -Restart
 ```
 
-After restart, sign in locally and verify `hostname`. Record activation/update state without exporting product IDs or keys. Do not claim the guest agent works: it is disabled pending a vetted installation and separate verification.
+After restart, sign in locally and verify `hostname`. Complete the supported [activation/update window](gateway-egress.md) before returning to the offline configuration below. Before the DNS role exists, a temporary approved external resolver is needed; afterwards domain machines use DC1 and its reviewed forwarders, never a public alternate DNS on domain clients. Record actual activation/update state without exporting product IDs or keys. Do not claim the guest agent works: it is disabled pending a vetted installation and separate verification.
 
 ## 3. Set DC networking without a default gateway
 

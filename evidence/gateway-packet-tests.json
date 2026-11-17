@@ -1,0 +1,46 @@
+{
+  "verified_at": "2026-11-17T17:33:23.764468-06:00",
+  "gateway_vmid": 302,
+  "tests": {
+    "dns_from_isolated_probe": "passed using approved resolver",
+    "https_from_isolated_probe": {
+      "exit": 0,
+      "http_status": "200"
+    },
+    "private_destinations_blocked": {
+      "targets_tested": 2,
+      "nonpublic_rule_packet_increment": 4,
+      "all_connections_failed": true
+    },
+    "unapproved_public_dns": "timed out as intended",
+    "broadcast_containment": {
+      "synthetic_udp_67_seen_on_lab": true,
+      "same_source_seen_on_household_bridge": false,
+      "windows_dhcp_server_tested": false
+    },
+    "firewall_failure_is_fail_closed": {
+      "ipv4_forwarding": false,
+      "probe_https_succeeded": false
+    },
+    "firewall_recovery": {
+      "exit": 0,
+      "http_status": "200"
+    },
+    "container_reboot": {
+      "services_recovered": true,
+      "https": {
+        "exit": 0,
+        "http_status": "200"
+      },
+      "host_reboot_performed": false
+    },
+    "private_block_after_container_reboot": "passed with observed drop counter"
+  },
+  "gateway_final_status": "stopped; on-demand only, onboot=0",
+  "windows_vms_final_status": "both stopped; Windows not installed",
+  "probe_namespace_removed": true,
+  "host_routes_and_preexisting_config_hashes_unchanged": true,
+  "lab_bridge_host_addresses": [],
+  "lab_bridge_final_ports": [],
+  "scope": "Automated Linux probe and gateway tests, not Windows runtime or Derek-completed exercises."
+}

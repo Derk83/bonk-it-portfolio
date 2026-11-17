@@ -59,6 +59,22 @@ class PublicationGuardTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, 'Missing documentation must be reported')
         self.assertIn('broken local link', result.stdout)
 
+    def test_accepts_reviewed_network_policy_literals(self):
+        result = self.check_tree({'policy.conf': '10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 0.0.0.0/0 9.9.9.9 149.112.112.112'})
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_rejects_home_host_even_with_cidr_suffix(self):
+        for prefix in ('24', '16'):
+            with self.subTest(prefix=prefix):
+                result = self.check_tree({'notes.md': '192.168.' + '0.250/' + prefix})
+                self.assertNotEqual(result.returncode, 0, 'A CIDR suffix must not whitelist a household host')
+                self.assertIn('non-lab IPv4', result.stdout)
+
+    def test_rejects_unreviewed_public_address(self):
+        result = self.check_tree({'notes.md': '8.8.' + '8.8'})
+        self.assertNotEqual(result.returncode, 0, 'Only explicitly reviewed resolver addresses are permitted')
+        self.assertIn('non-lab IPv4', result.stdout)
+
     def test_accepts_anchors_and_external_links(self):
         result = self.check_tree({'README.md': '[Here](#here) [Docs](https://example.com/page)\n'})
         self.assertEqual(result.returncode, 0, result.stdout)

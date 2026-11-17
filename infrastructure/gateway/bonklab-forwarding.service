@@ -1,0 +1,18 @@
+[Unit]
+Description=Enable lab IPv4 forwarding only while the lab firewall is active
+Requires=nftables.service
+BindsTo=nftables.service
+PartOf=nftables.service
+After=nftables.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/usr/sbin/nft list table inet bonklab_filter
+ExecStartPre=/usr/sbin/nft list table ip bonklab_nat
+ExecStart=/usr/sbin/sysctl -q -w net.ipv4.ip_forward=1
+ExecStop=/usr/sbin/sysctl -q -w net.ipv4.ip_forward=0
+
+[Install]
+WantedBy=multi-user.target

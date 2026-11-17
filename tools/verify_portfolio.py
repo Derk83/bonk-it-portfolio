@@ -15,6 +15,15 @@ import urllib.parse
 
 LAB = ipaddress.ip_network('10.77.50.0/24')
 DOCS = [ipaddress.ip_network(x) for x in ('192.0.2.0/24', '198.51.100.0/24', '203.0.113.0/24', '127.0.0.0/8')]
+# Reviewed public resolver addresses and exact generic network-policy prefixes.
+# This is NOT an allowlist for arbitrary private host addresses with a /suffix.
+RESOLVERS = {ipaddress.ip_address(x) for x in ('9.9.9.9', '149.112.112.112')}
+POLICY_PREFIXES = {ipaddress.ip_network(x) for x in (
+    '0.0.0.0/0', '0.0.0.0/8', '10.0.0.0/8', '100.64.0.0/10',
+    '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12', '192.0.0.0/24',
+    '192.0.2.0/24', '192.88.99.0/24', '192.168.0.0/16', '198.18.0.0/15',
+    '198.51.100.0/24', '203.0.113.0/24', '224.0.0.0/4', '240.0.0.0/4',
+)}
 CREDENTIALS = re.compile(r'-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}')
 IPV4 = re.compile(r'(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])')
 LIVE_DOMAIN = 'bonk' + 'systems.com'
@@ -53,8 +62,16 @@ def verify(root, paths):
                 addr = ipaddress.ip_address(match.group())
             except ValueError:
                 continue
-            if addr == ipaddress.ip_address('255.255.255.0') or addr in LAB or any(addr in network for network in DOCS):
+            if addr == ipaddress.ip_address('255.255.255.0') or addr in LAB or addr in RESOLVERS or any(addr in network for network in DOCS):
                 continue
+            suffix = re.match(r'/([0-9]{1,2})(?![0-9])', text[match.end():])
+            if suffix:
+                try:
+                    policy_network = ipaddress.ip_network(str(addr) + '/' + suffix.group(1), strict=True)
+                except ValueError:
+                    policy_network = None
+                if policy_network in POLICY_PREFIXES:
+                    continue
             errors.append(f'{relative}: non-lab IPv4 detected')
             break
         if path.suffix.lower() == '.md':
